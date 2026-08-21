@@ -1,15 +1,15 @@
 # Sentinel AI — Node Edition
 
-A multi-agent fraud detection & case management platform, ported end-to-end to **TypeScript/Node**. The original project ran its 5-agent pipeline on Java 17 + Google ADK + Gemini; this edition re-implements every agent as **deterministic, explainable TypeScript tools** that run in-process inside Next.js — no JVM, no GCP credentials, fully offline-capable. An LLM layer can be added later behind the same interfaces.
+A multi-agent fraud detection & case management platform, ported end-to-end to **TypeScript/Node**.This edition re-implements every agent as **deterministic, explainable TypeScript tools** that run in-process inside Next.js — no JVM, no GCP credentials, fully offline-capable. An LLM layer can be added later behind the same interfaces.
 
-## What's different from the original
+## What's different
 
-| | Original (`sentinel-ai`) | This build (`sentinel-node`) |
+| This build (`sentinel-node`) |
 |---|---|---|
-| Agent runtime | Java 17 + Google ADK + Gemini | Native TypeScript (`src/agents/`) |
-| `/api/ingest` | Proxied to Java Cloud Run API | Runs the full 5-agent pipeline in-process |
-| Credentials | GCP project + service account + Gemini key | None required |
-| Data store | Java in-memory + mock fallback | Shared in-memory DB (`globalThis`) — ingested cases appear live on every page |
+| Agent runtime |  Native TypeScript (`src/agents/`) |
+| `/api/ingest` |  Runs the full 5-agent pipeline in-process |
+| Credentials |  None required |
+| Data store |  Shared in-memory DB (`globalThis`) — ingested cases appear live on every page |
 
 ## The 5-Agent Pipeline
 
@@ -70,7 +70,7 @@ A benign transaction (normal amount, known device, home city) scores LOW/ALLOW a
 
 ## API Reference
 
-Same contract as the original:
+
 
 - `GET /api/alerts?page&limit&severity&status&q`
 - `GET /api/cases/{id}` · `POST .../assign | note | escalate | close`
@@ -78,7 +78,7 @@ Same contract as the original:
 - `POST /api/ingest` — runs the pipeline, returns the new `CaseDetail` (201)
 - Setting `SENTINEL_API_URL` still proxies everything to an external backend, exactly like the original.
 
-## Design principles (kept from the original)
+## Design principles 
 
 - **Tool-based agents** — all detection logic is explicit code, not prompts
 - **Deterministic signals** — z-score, Haversine, prefix matching; same input → same output
